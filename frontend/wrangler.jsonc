@@ -1,0 +1,15 @@
+{
+  // Cloudflare(Workers) で静的SPAを配信するための設定。
+  // Workers Builds の Deploy command `npx wrangler deploy` がこの設定を読む。
+  // Root directory を frontend に設定しておくこと(assets.directory は frontend からの相対)。
+  //
+  // 注意: name は Cloudflare 上のプロジェクト名と一致させること。違う場合はここを直す。
+  "name": "ai-shifts-management",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // ビルド成果物。`npm run build:demo` が frontend/dist を生成する。
+    "directory": "./dist",
+    // 未知パスは index.html を返す(Vue history mode の SPA フォールバック)。
+    "not_found_handling": "single-page-application"
+  }
+}
