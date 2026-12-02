@@ -24,6 +24,8 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+# デモ(プロトタイプ)ビルド用の非機密フラグ。VITE_DEMO=true のみ。追跡する。
+!frontend/.env.demo
 
 # IDE
 .idea/

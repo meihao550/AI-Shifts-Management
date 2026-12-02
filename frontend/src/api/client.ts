@@ -10,6 +10,15 @@ export const api = axios.create({
   timeout: 30000,
 })
 
+// デモモード(VITE_DEMO=true ビルド)のときだけ backend の代わりにモックを使う。
+// ダミートークンを仕込むことで auth.restore() → /auth/me が admin を返し、
+// 認証ガード(beforeEach / adminOnly)を素通りして全画面が開ける。
+// 実際の adapter 差し替えは main.ts がマウント前に行う(起動時の競合を避けるため)。
+export const isDemo = import.meta.env.VITE_DEMO === 'true'
+if (isDemo) {
+  localStorage.setItem('token', 'demo-token')
+}
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token && config.headers) {

@@ -10,9 +10,22 @@ import '@fontsource/m-plus-rounded-1c/700.css'
 import '@/styles/tokens.css'
 import App from './App.vue'
 import router from './router'
+import { isDemo } from './api/client'
 
-const app = createApp(App)
-app.use(createPinia())
-app.use(router)
-app.use(naive)
-app.mount('#app')
+async function bootstrap() {
+  // デモビルドでは backend なしで動かすため、マウント前にモック adapter を差し込む。
+  // 動的 import なので本番ビルド(isDemo=false)ではこのブロックごと tree-shake される。
+  if (isDemo) {
+    const { mockAdapter } = await import('./api/mock')
+    const { api } = await import('./api/client')
+    api.defaults.adapter = mockAdapter
+  }
+
+  const app = createApp(App)
+  app.use(createPinia())
+  app.use(router)
+  app.use(naive)
+  app.mount('#app')
+}
+
+bootstrap()
